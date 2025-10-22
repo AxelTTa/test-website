@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlusSales - Enterprise A/B Testing for Shopify | Agency Partnership Program</title>
+    <meta name="description" content="Earn 25% recurring commission with PlusSales. Fully automated A/B testing for Shopify merchants. Zero code, 5-minute setup, AI-powered optimization.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #f1f5f9;
+            --white: #ffffff;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .container-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Partnership Badge */
+        .partnership-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        /* Feature Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .step {
+            position: relative;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .step p {
+            color: var(--gray);
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price span {
+            font-size: 1.2rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .plan-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Commission Highlight */
+        .commission-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .commission-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .commission-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .commission-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .commission-content p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Technical Section */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .tech-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .tech-card p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .tech-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .tech-card li {
+            padding: 0.5rem 0;
+            color: var(--gray);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tech-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #334155 100%);
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Partner Code Box */
+        .partner-code-box {
+            background: rgba(255,255,255,0.1);
+            border: 2px dashed rgba(255,255,255,0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .partner-code-box p {
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .partner-code {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            background: rgba(255,255,255,0.2);
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .commission-content h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Checkmark styling */
+        .checkmark {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Background patterns */
+        .bg-light {
+            background: var(--light-gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">⚡ PlusSales</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#technical">Technical</a></li>
+                <li><a href="#partnership" class="btn btn-primary">Partner Program</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="partnership-badge">🤝 Agency Partnership Program</div>
+                <h1>Earn 25% Recurring Commission with PlusSales</h1>
+                <p>
+                    The enterprise-grade A/B testing system for Shopify. Zero code, 5-minute setup,
+                    AI-powered optimization. Partner with PlusSales and earn recurring revenue while
+                    delivering measurable results to your clients.
+                </p>
+                <div style="margin-top: 2rem;">
+                    <a href="#partnership" class="btn btn-primary" style="margin-right: 1rem;">Join Partnership Program</a>
+                    <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">25%</span>
+                        <span class="stat-label">Recurring Commission</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">&lt;5min</span>
+                        <span class="stat-label">Setup Time</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Code Required</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime SLA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is PlusSales -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>What is PlusSales?</h2>
+                <p>
+                    PlusSales is a fully automated, enterprise-grade A/B testing system built exclusively for Shopify.
+                    It enables merchants to safely test homepage, product, and collection variations with AI-driven
+                    optimization—all without manual coding or risk to store performance.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Agencies Trust PlusSales</h2>
+                <p>Deliver exceptional results to your clients with zero risk and maximum automation</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>5-Minute Setup</h3>
+                    <p>
+                        Completely automated onboarding. No code insertion, no theme modifications,
+                        no developer required. Merchants are testing within 5 minutes of install.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Zero Risk Architecture</h3>
+                    <p>
+                        Built on Shopify's native architecture. Tests run as separate configurations—never
+                        touching live themes. Instant rollback available at all times.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Optimization</h3>
+                    <p>
+                        Thompson Sampling dynamically shifts traffic to winning variants. Reinforcement
+                        learning creates new tests automatically based on successful patterns.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Fully Automated</h3>
+                    <p>
+                        Choose manual approval for control or automatic mode for hands-off optimization.
+                        AI generates, launches, and optimizes tests without intervention.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Enterprise Analytics</h3>
+                    <p>
+                        Weekly analytics emails, real-time dashboards, and comprehensive reporting.
+                        Premium plans include founder access and custom recommendations.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Performance Optimized</h3>
+                    <p>
+                        Snippet executes in under 50ms. Built on Vercel + Supabase infrastructure
+                        with 99.9% uptime SLA. Zero impact on store performance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Setup Process (5 Minutes Total)</h2>
+                <p>Your clients can get started immediately with our completely automated onboarding</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Install from App Store</h3>
+                    <p>One-click installation via OAuth authentication</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Answer Quick Questions</h3>
+                    <p>Store info, goals, testing preferences, and enter partner code</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Choose Approval Mode</h3>
+                    <p>Manual review or automatic AI-powered test launches</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Start Testing</h3>
+                    <p>PlusSales auto-configures everything and generates first tests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commission Highlight -->
+    <section class="commission-highlight">
+        <div class="container">
+            <div class="commission-content">
+                <h2>Earn 25% Forever</h2>
+                <p>
+                    Receive recurring monthly commissions for as long as your clients remain active subscribers.
+                    Simple tracking via unique partner codes. No caps, no limits, pure recurring revenue.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>All plans include 30-day free trial. Your commission begins when they convert to paid.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Standard</div>
+                    <div class="plan-price">$299<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Unlimited A/B tests</li>
+                        <li>AI test generation & optimization</li>
+                        <li>Thompson Sampling engine</li>
+                        <li>Weekly analytics emails</li>
+                        <li>Manual or automatic approval</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="#partnership" class="btn btn-primary" style="width: 100%; margin-top: 1rem; text-align: center;">Get Started</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="plan-name">Premium</div>
+                    <div class="plan-price">$999<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Everything in Standard, plus:</li>
+                        <li>Founder direct access</li>
+                        <li>Priority support</li>
+                        <li>Custom test recommendations</li>
+                        <li>Advanced reporting</li>
+                        <li>White-glove onboarding</li>
+                    </ul>
+                    <a href="#partnership" class="btn btn-primary" style="width: 100%; margin-top: 1rem; text-align: center;">Get Started</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; color: var(--gray);">
+                <p><strong>Your Commission:</strong> Standard Plan = $74.75/month | Premium Plan = $249.75/month</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section id="technical">
+        <div class="container-wide">
+            <div class="section-header">
+                <h2>Technical Architecture: How We Keep Stores Safe</h2>
+                <p>Built on Shopify's native architecture to ensure zero risk of breaking themes or slowing down stores</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>Homepage Testing (index.json Variants)</h3>
+                    <p>
+                        PlusSales creates duplicate configuration files for test variants instead of
+                        modifying theme code directly:
+                    </p>
+                    <ul>
+                        <li>Original: index.json (untouched)</li>
+                        <li>Test Variant A: index.test1.json</li>
+                        <li>Test Variant B: index.test2.json</li>
+                    </ul>
+                    <p>
+                        Live homepage is never altered. All variants exist as separate files
+                        that can be instantly activated or rolled back.
+                    </p>
+                </div>
+
+                <div class="tech-card">
+                    <h3>The plussales.liquid Snippet</h3>
+                    <p>
+                        A single lightweight Liquid snippet automatically inserted into theme.liquid:
+                    </p>
+                    <ul>
+                        <li>Traffic allocation: Assigns visitors to variants</li>
+                        <li>Variant delivery: Uses Shopify's native ?view parameter</li>
+                        <li>Event tracking: Monitors conversions</li>
+                        <li>Execution speed: Completes in under 50ms</li>
+                    </ul>
+                    <p>
+                        Uses Shopify's built-in mechanisms, eliminating conflicts with other
+                        apps and ensuring compatibility with all themes.
+                    </p>
+                </div>
+
+                <div class="tech-card">
+                    <h3>Product Testing (Safe Duplication)</h3>
+                    <p>
+                        Creates hidden duplicate products for testing with critical safety features:
+                    </p>
+                    <ul>
+                        <li>Inventory NOT duplicated—updates original stock</li>
+                        <li>Duplicates hidden from search and navigation</li>
+                        <li>Orders tracked to original product SKU</li>
+                        <li>Instant rollback—one-click deletion</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3>AI Optimization Engine</h3>
+                    <p><strong>Type 1: Traffic Reallocation</strong></p>
+                    <p>Thompson Sampling dynamically shifts traffic to better-performing variants in real-time.</p>
+
+                    <p><strong>Type 2: Test Management</strong></p>
+                    <p>Automatically pauses losers, declares winners, and extends or modifies inconclusive tests.</p>
+
+                    <p><strong>Type 3: Auto Test Creation</strong></p>
+                    <p>Reinforcement learning generates new tests based on successful patterns, creating a
+                    self-improving optimization cycle.</p>
+                </div>
+
+                <div class="tech-card">
+                    <h3>Security & Compliance</h3>
+                    <ul>
+                        <li>GDPR Compliant: No personal data stored</li>
+                        <li>Shopify OAuth: Secure authentication</li>
+                        <li>Instant Rollback: One-click test reversion</li>
+                        <li>99.9% Uptime SLA: Enterprise infrastructure</li>
+                        <li>Built on Vercel + Supabase</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3>Traffic Assignment & Consistency</h3>
+                    <p>
+                        Each visitor receives a permanent identifier tied to their session.
+                        Users always see the same variant throughout their journey, ensuring
+                        clean conversion data and fair statistical comparisons.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership CTA -->
+    <section id="partnership" class="cta-section">
+        <div class="container">
+            <h2>Join the Partnership Program</h2>
+            <p>
+                Start earning 25% recurring commissions today. Dedicated support for agency partners,
+                technical assistance, and white-glove onboarding for your clients.
+            </p>
+
+            <div class="partner-code-box">
+                <p><strong>Your Partner Code:</strong></p>
+                <div class="partner-code">ONECOREMEDIA</div>
+                <p style="font-size: 0.85rem; margin-top: 1rem;">
+                    Clients enter this code during onboarding for commission tracking
+                </p>
+            </div>
+
+            <div class="cta-buttons" style="margin-top: 2.5rem;">
+                <a href="https://apps.shopify.com/plussales" class="btn btn-primary">View on Shopify App Store</a>
+                <a href="mailto:partners@plussales.io" class="btn btn-secondary">Contact Partnership Team</a>
+            </div>
+
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                <h3 style="margin-bottom: 1rem;">Partnership Benefits</h3>
+                <div class="features-grid" style="margin-top: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📞</div>
+                        <h4>Dedicated Support</h4>
+                        <p style="opacity: 0.9;">Direct contact for technical questions and client concerns</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💰</div>
+                        <h4>Recurring Revenue</h4>
+                        <p style="opacity: 0.9;">25% commission for as long as clients stay active</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                        <h4>Easy Tracking</h4>
+                        <p style="opacity: 0.9;">Simple partner code system with transparent reporting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem; font-size: 1.8rem;">⚡ PlusSales</div>
+            <p>Enterprise A/B Testing for Shopify | Partnership Program Active</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Partner Code: ONECOREMEDIA</p>
+            <p style="margin-top: 2rem; font-size: 0.85rem;">
+                © 2024 PlusSales. Built on Vercel + Supabase with 99.9% uptime SLA.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step, .pricing-card, .tech-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
